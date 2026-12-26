@@ -1,8 +1,0 @@
-fastapi
-uvicorn[standard]
-shap
-pandas
-scikit-learn
-pydantic
-python-multipart
-python-dotenv

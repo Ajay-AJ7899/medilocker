@@ -1,14 +1,14 @@
 from pydantic import BaseModel
-from typing import List, Optional
+
 
 class Patient(BaseModel):
     id: str
     name: str
     age: int
     gender: str
-    symptoms: List[str]
+    symptoms: list[str]
     lab_values: dict
-    medical_history: List[str]
+    medical_history: list[str]
 
 # Sample data
 SAMPLE_PATIENTS = [

@@ -1,0 +1,122 @@
+:root {
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  --ink: #142f38;
+  --muted: #566c74;
+  --line: #dbe5e6;
+  --teal: #00776c;
+  --mint: #e4f6f1;
+  color: var(--ink);
+  background: #f4f8f9;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, dd { margin: 0 }
+h1 { font-size: 32px; letter-spacing: -1px }
+h2 { display: flex; gap: 9px; align-items: center; font-size: 17px }
+p, small, dt { color: var(--muted) }
+small { display: block; font-weight: 400; font-size: 13px }
+svg { flex: none; width: 18px; height: 18px }
+h2 svg, small svg { color: var(--teal) }
+button, input, textarea, select { font: inherit; color: inherit }
+button, a, .brand, .actions, .row, .search, .metrics small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button, input, textarea, select, .search {
+  border: 1px solid #cedcde;
+  border-radius: 9px;
+  background: white;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+button, a { font-weight: 600; cursor: pointer; justify-content: center }
+button:hover { background: #f0faf7; border-color: var(--teal) }
+button:disabled { opacity: .6 }
+button.primary { background: var(--teal); color: white; border-color: transparent; padding: 11px 17px }
+button.primary:hover { background: #005e57 }
+:focus-visible, .search:focus-within { outline: 2px solid var(--teal); outline-offset: 2px }
+header { background: white; border-bottom: 1px solid var(--line) }
+.wrap { max-width: 1190px; padding: 0 32px; margin: auto }
+.row { justify-content: space-between; flex-wrap: wrap; gap: 16px }
+header .row { min-height: 72px }
+.brand { font-size: 22px; letter-spacing: -.8px }
+.brand svg { color: white; width: 35px; height: 35px; padding: 6px; border-radius: 10px; background: var(--teal); stroke-width: 2.5 }
+a { font-size: 14px; color: var(--muted); text-decoration: none }
+a:hover { color: var(--teal); text-decoration: underline }
+.title { margin: 32px 0 28px }
+.title p, .profile p { font-size: 14px; margin-top: 3px }
+.workspace { display: grid; grid-template-columns: 265px minmax(0, 1fr); gap: 24px; margin-bottom: 40px }
+.panel, dialog {
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 6px #1d414806;
+}
+aside.panel { align-self: start; padding: 20px 14px 14px }
+aside h2 { padding-left: 6px }
+.count { font-size: 13px; background: #eff3f4; border-radius: 8px; padding: 1px 7px }
+.search { margin: 16px 4px; color: var(--muted); padding: 9px }
+.search input { padding: 0; width: 100%; outline: none; border: none }
+.patients { display: grid; gap: 5px }
+.patients button { text-align: left; justify-content: flex-start; gap: 12px; font-size: 15px; padding: 12px; border-color: transparent }
+.avatar { border-radius: 50%; padding: 10px; background: #e0efed; color: #08685e; width: 41px; text-align: center; font-size: 14px }
+.patients button:nth-child(2) .avatar { color: #645294; background: #eeeafa }
+.patients button:nth-child(3) .avatar { color: #365985; background: #e0ecf9 }
+.patients button[aria-pressed=true] { color: #005e57; background: var(--mint); border-color: #a1dcd1 }
+.patients button[aria-pressed=true] .avatar { color: white; background: var(--teal) }
+article { display: grid; gap: 18px; min-width: 0 }
+.profile h2 { font-size: 24px; letter-spacing: -.5px }
+.assessment { display: grid; grid-template-columns: 2fr 3fr; gap: 18px }
+.score { text-align: center; background: linear-gradient(155deg, #fff, #e8f8f4); border-color: #cae5df }
+.gauge { position: relative; max-width: 192px; margin: 24px auto 14px }
+.gauge svg { width: 100%; height: auto; display: block; fill: none; stroke: #dcece9; stroke-width: 16; stroke-linecap: round }
+.gauge path + path { stroke: var(--teal) }
+.gauge strong { position: absolute; bottom: -8px; left: 0; width: 100%; font-size: 36px; letter-spacing: -1px }
+.gauge strong span { font-size: 20px }
+.badge { display: inline-block; border-radius: 20px; padding: 4px 12px; font-size: 13px; background: #d5f3e4; color: #11664a }
+.Moderate { background: #fff0ce; color: #895609 }
+.High { background: #ffe6e2; color: #983c32 }
+.factors { display: grid; gap: 14px }
+.impact { display: grid; grid-template-columns: 110px 1fr 48px; gap: 10px; align-items: center; font-size: 14px }
+.impact strong { font-variant-numeric: tabular-nums; text-align: right }
+.track, .track span { height: 8px; border-radius: 6px; display: block; background: #ecf1f3 }
+.track span { background: #169f91 }
+.track .negative { background: #788bbf }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 22px 0; gap: 16px; font-size: 13px; color: var(--muted) }
+.metrics strong { font-size: 23px; line-height: 1.7; color: var(--ink) }
+.metrics svg { width: 16px }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 26px; font-size: 14px; margin: 0; padding-top: 20px; border-top: 1px solid var(--line) }
+dialog { width: min(480px, 94%); color: inherit; box-shadow: 0 20px 50px #102f3630 }
+dialog::backdrop { background: #0a222b70 }
+dialog p { margin: 10px 0 18px; font-size: 14px }
+fieldset { padding: 0; margin: 0; border: none; min-width: 0; display: grid; gap: 16px }
+.inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+fieldset label { font-size: 14px; font-weight: 600 }
+fieldset :is(input, select, textarea) { display: block; width: 100%; margin-top: 5px; font-weight: 400 }
+output { display: block; background: var(--mint); border-radius: 8px; margin-top: 14px; padding: 12px }
+@media (max-width: 990px) {
+  .workspace { grid-template-columns: 1fr }
+  .patients { grid-template-columns: repeat(3, 1fr) }
+  aside.panel { padding: 14px }
+  aside h2 { display: none }
+  .search { margin: 0 0 10px }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px }
+  .title { margin: 22px 0 }
+  h1 { font-size: 27px }
+  .patients, .assessment { grid-template-columns: 1fr }
+  .patients button { padding: 7px 10px }
+  .patients button span + span { flex: 1; display: flex; justify-content: space-between; align-items: center }
+  .avatar { font-size: 12px; width: 32px; padding: 7px }
+  .panel, dialog { padding: 18px }
+  .metrics { grid-template-columns: 1fr 1fr }
+  .impact { grid-template-columns: 95px 1fr 43px; font-size: 13px }
+  dl { gap: 10px; font-size: 13px }
+  .actions { flex-wrap: wrap }
+}
+@media (max-width: 440px) {
+  .inputs { grid-template-columns: 1fr }
+  .actions button { padding: 9px }
+}

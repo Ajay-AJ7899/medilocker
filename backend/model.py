@@ -1,5 +1,3 @@
-import random
-
 def predict_diabetes(features):
     """
     Simulates a disease prediction model.
@@ -12,7 +10,7 @@ def predict_diabetes(features):
     
     # Simple heuristic-based prediction for demo
     score = (glucose - 100) * 0.01 + (bmi - 25) * 0.05 + (age - 30) * 0.005 + (family_history * 0.2)
-    probability = 1 / (1 + pow(2.718, -(score - 0.5))) # Sigmoid
+    probability = 1 / (1 + pow(2.718, min(700, 0.5 - score)))
     
     disease = "Diabetes" if probability > 0.5 else "No Diabetes"
     confidence = round(probability * 100, 2)
@@ -45,16 +43,16 @@ def get_shap_explanations(features):
     
     summary = ""
     if glucose > 120:
-        summary += f"High fasting glucose ({glucose} mg/dL) is the primary driver. "
+        summary += f"Glucose ({glucose:g} mg/dL) increases the simulated score. "
     if bmi > 30:
-        summary += f"Elevated BMI ({bmi}) contributes significantly to the risk profile. "
+        summary += f"BMI ({bmi:g}) increases the simulated score. "
     if family_history:
-        summary += "Strong genetic predisposition identified. "
+        summary += "The family history flag is set. "
     
     if not summary:
-        summary = "Parameters are within normal clinical ranges."
+        summary = "No additional flags in the demo formula."
         
     return {
         "impacts": explanations,
-        "summary": summary
+        "summary": summary.strip()
     }
