@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import {
   Activity, ArrowUpRight, ChartNoAxesColumn, ClipboardCheck, Cross, Droplet,
-  FlaskConical, HeartPulse, MessageCircle, Plus, Scale, Search, Syringe,
+  FlaskConical, HeartPulse, MessageCircle, Plus, QrCode, Scale, Search, Syringe,
 } from 'lucide-react'
 import { useApi } from './api'
 import ReviewDialog from './ReviewDialog'
+import { QrDialog } from './Emergency'
+import WalletMenu from './Wallet'
 
 function Pending({ result }) {
   return result.error
@@ -92,6 +94,7 @@ function Profile({ patient, open }) {
           <p>{patient.id} · {patient.age} years · {patient.gender}</p>
         </div>
         <div className="actions">
+          <button className="wallet-button" onClick={() => open('QR')}><QrCode /> Emergency QR</button>
           <button onClick={() => open('Ask assistant')}><MessageCircle /> Ask assistant</button>
           <button onClick={() => open('Feedback')}><ClipboardCheck /> Feedback</button>
         </div>
@@ -128,7 +131,10 @@ export default function App() {
       <header>
         <div className="wrap row">
           <strong className="brand"><Cross /> MediLocker</strong>
-          <a href="/docs" target="_blank" rel="noreferrer">API docs <ArrowUpRight /></a>
+          <div className="actions">
+            <a href="/docs" target="_blank" rel="noreferrer">API docs <ArrowUpRight /></a>
+            <WalletMenu />
+          </div>
         </div>
       </header>
       <main className="wrap">
@@ -147,7 +153,9 @@ export default function App() {
             <Profile patient={current} open={open} />
           </div>
         ) : <p>No sample patients available.</p>}
-        {dialog && <ReviewDialog title={dialog} patient={current} close={() => open(null)} />}
+        {dialog === 'QR'
+          ? <QrDialog code={current.emergency_code} name={current.name} close={() => open(null)} />
+          : dialog && <ReviewDialog title={dialog} patient={current} close={() => open(null)} />}
       </main>
     </>
   )

@@ -120,3 +120,42 @@ output { display: block; background: var(--mint); border-radius: 8px; margin-top
   .inputs { grid-template-columns: 1fr }
   .actions button { padding: 9px }
 }
+
+/* Emergency cards and wallet access */
+.actions { flex-wrap: wrap }
+header .actions { gap: 20px }
+button.wallet-button { background: var(--mint); border-color: #a1dcd1; color: #005e57 }
+button.wallet-button:hover { border-color: var(--teal) }
+.locker { width: min(540px, 94%) }
+.account { margin-top: 14px }
+.account small { font-family: monospace }
+.share { display: flex; gap: 9px; align-items: flex-start; color: #005e57 }
+fieldset .share input { width: auto; accent-color: var(--teal) }
+dialog [role=alert] { color: #983c32; overflow-wrap: anywhere }
+.qr-body { text-align: center; overflow-wrap: anywhere }
+.qr-body h3 { margin: 12px 0 0; font-size: 22px }
+.qr-body p { margin: 4px 0 }
+.qr-body canvas { max-width: 100%; width: 240px !important; height: auto !important }
+.qr-body .local { margin: 10px 0; color: #895609 }
+.qr-actions { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.qr-actions a { background: var(--teal); color: white; border-radius: 9px }
+.emergency { width: min(550px, 100%); padding: 32px 16px; margin: auto; overflow-wrap: anywhere }
+.emergency .panel { margin: 24px 0 16px }
+.emergency small { color: var(--teal); font-weight: 600 }
+.emergency h1 { margin: 4px 0 16px }
+.emergency dl { display: block }
+.emergency dd { font-weight: 600; font-size: 19px }
+.emergency dd + dt { margin-top: 16px }
+.emergency p { margin-top: 14px; font-size: 14px }
+@media (max-width: 580px) {
+  header a { display: none }
+  header .row { padding-block: 10px; gap: 6px }
+  .brand { font-size: 19px }
+  button.wallet-button, .qr-actions button { padding: 9px 7px; font-size: 13px }
+}
+@media print {
+  body:has(.qr-dialog[open]) * { visibility: hidden }
+  body:has(.qr-dialog[open]) .qr-body, body:has(.qr-dialog[open]) .qr-body * { visibility: visible }
+  .qr-dialog .local { display: none }
+  dialog::backdrop { background: white }
+}

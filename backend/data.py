@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 class Patient(BaseModel):
     id: str
+    emergency_code: str
     name: str
     age: int
     gender: str
@@ -14,6 +15,7 @@ class Patient(BaseModel):
 SAMPLE_PATIENTS = [
     {
         "id": "PAT001",
+        "emergency_code": "sample-ogArNQk3uU6QtVmB",
         "name": "John Doe",
         "age": 45,
         "gender": "Male",
@@ -30,6 +32,7 @@ SAMPLE_PATIENTS = [
     },
     {
         "id": "PAT002",
+        "emergency_code": "sample-ygfY7ZC5QpJh2KWe",
         "name": "Jane Smith",
         "age": 30,
         "gender": "Female",
@@ -46,6 +49,7 @@ SAMPLE_PATIENTS = [
     },
     {
         "id": "PAT003",
+        "emergency_code": "sample-wPHK8sTj2RvMz6Ef",
         "name": "Robert Brown",
         "age": 62,
         "gender": "Male",
@@ -61,3 +65,10 @@ SAMPLE_PATIENTS = [
         "medical_history": ["High Cholesterol", "Obesity"]
     }
 ]
+
+# Public fictional card details, ordered by patient ID.
+SAMPLE_CARDS = {
+    "PAT001": ("Penicillin", "Amlodipine", "Alex Doe · +1 202-555-0142"),
+    "PAT002": ("Latex", "Not provided", "Sam Smith · +1 202-555-0153"),
+    "PAT003": ("Not provided", "Atorvastatin", "Casey Brown · +1 202-555-0178"),
+}

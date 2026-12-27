@@ -8,7 +8,10 @@ export async function request(path, data, signal) {
   } : { signal }
   const response = await fetch('/api' + path, options)
   if (!response.ok) {
-    throw new Error(response.status === 422 ? 'Check the entered values.' : 'Request failed. Please retry.')
+    const problem = await response.json().catch(() => ({}))
+    const message = typeof problem.detail === 'string' ? problem.detail :
+      response.status === 422 ? 'Check the entered values.' : 'Request failed. Please retry.'
+    throw new Error(message)
   }
   return response.json()
 }

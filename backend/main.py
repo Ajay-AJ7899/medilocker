@@ -6,13 +6,16 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 if __package__:
+    from .locker import router as locker
     from .data import SAMPLE_PATIENTS, Patient
     from .model import get_shap_explanations, predict_diabetes
 else:
+    from locker import router as locker
     from data import SAMPLE_PATIENTS, Patient
     from model import get_shap_explanations, predict_diabetes
 
 app = FastAPI(title="MediLocker demo API")
+app.include_router(locker, prefix="/api")
 api = APIRouter()
 FEEDBACK_HISTORY = []
 
